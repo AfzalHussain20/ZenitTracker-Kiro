@@ -17,8 +17,10 @@ const firebaseConfig: FirebaseOptions = {
 };
 
 function assertFirebaseConfig(config: FirebaseOptions): asserts config is FirebaseOptions & { apiKey: string; projectId: string; appId: string } {
-    const missing = ['NEXT_PUBLIC_FIREBASE_API_KEY', 'NEXT_PUBLIC_FIREBASE_PROJECT_ID', 'NEXT_PUBLIC_FIREBASE_APP_ID']
-        .filter((key) => !process.env[key]);
+    const missing: string[] = [];
+    if (!config.apiKey) missing.push('NEXT_PUBLIC_FIREBASE_API_KEY');
+    if (!config.projectId) missing.push('NEXT_PUBLIC_FIREBASE_PROJECT_ID');
+    if (!config.appId) missing.push('NEXT_PUBLIC_FIREBASE_APP_ID');
     if (missing.length > 0) {
         throw new Error(`Firebase config missing env vars: ${missing.join(', ')}`);
     }
