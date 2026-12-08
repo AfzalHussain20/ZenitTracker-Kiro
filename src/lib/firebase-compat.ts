@@ -38,17 +38,20 @@ function getFirebaseApp(): FirebaseApp {
   const apps = getApps();
   if (apps.length > 0) return apps[0];
 
-  // These are public identifiers (not secrets) with fallbacks matching
-  // src/lib/firebaseConfig.ts, so the server bundle keeps working even when the
-  // NEXT_PUBLIC_* vars were not present at build time (e.g. CI build).
-  return initializeApp({
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'AIzaSyARGoyDl7VRkePFnSzqUOvNNC_4oVs1mcA',
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || 'zenit-tracker.firebaseapp.com',
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'zenit-tracker',
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || 'zenit-tracker.firebasestorage.app',
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '23122688447',
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || '1:23122688447:web:64de75a5bf8345f5e1090a',
-  });
+  const config = {
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  };
+
+  if (!config.apiKey || !config.projectId || !config.appId) {
+    throw new Error('Firebase client config is missing. Set NEXT_PUBLIC_FIREBASE_* env vars.');
+  }
+
+  return initializeApp(config);
 }
 
 // ─── Compat wrapper types ─────────────────────────────────────────────────────

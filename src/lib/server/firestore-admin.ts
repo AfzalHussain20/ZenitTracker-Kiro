@@ -53,11 +53,9 @@ export function hasAdminCredentials(): boolean {
 }
 
 function projectId(): string {
-  return (
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-    process.env.FIREBASE_PROJECT_ID ||
-    'zenit-tracker'
-  );
+  const id = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID;
+  if (!id) throw new Error('Firebase project ID is missing. Set NEXT_PUBLIC_FIREBASE_PROJECT_ID.');
+  return id;
 }
 
 function documentsBase(): string {

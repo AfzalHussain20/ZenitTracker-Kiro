@@ -37,10 +37,10 @@ function pemToBytes(pem: string): ArrayBuffer {
 
 function getCredentials(): { projectId: string; clientEmail: string; privateKey: string } | null {
   const projectId =
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || 'zenit-tracker';
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID;
   const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
   const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
-  if (!clientEmail || !privateKey) return null;
+  if (!projectId || !clientEmail || !privateKey) return null;
   return { projectId, clientEmail, privateKey };
 }
 

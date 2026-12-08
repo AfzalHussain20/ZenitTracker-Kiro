@@ -14,8 +14,11 @@ import { checkRateLimit, rateLimitResponse } from '@/lib/server/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
-const FIREBASE_API_KEY =
-  process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'AIzaSyARGoyDl7VRkePFnSzqUOvNNC_4oVs1mcA';
+const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+
+function getFirebaseApiKey(): string | null {
+  return FIREBASE_API_KEY && FIREBASE_API_KEY.trim() ? FIREBASE_API_KEY.trim() : null;
+}
 
 function cookieOptions() {
   return {
@@ -31,6 +34,11 @@ export async function POST(req: NextRequest) {
     return rateLimitResponse(60);
   }
 
+  const apiKey = getFirebaseApiKey();
+  if (!apiKey) {
+    return NextResponse.json({ error: 'Authentication is not configured' }, { status: 503 });
+  }
+
   const header = req.headers.get('authorization') || '';
   const idToken = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
   if (!idToken) {
@@ -40,7 +48,7 @@ export async function POST(req: NextRequest) {
   let account: any;
   try {
     const res = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_API_KEY}`,
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
