@@ -107,5 +107,7 @@ export async function verifySession(token?: string | null): Promise<SessionUser 
 }
 
 export function isInternalEmail(email?: string | null): boolean {
-  return !!email && email.toLowerCase().endsWith('@sunnetwork.in');
+  if (!email) return false;
+  const e = email.toLowerCase();
+  return e.endsWith('@sunnetwork.in') || e.endsWith('@sundigital.co.in');
 }

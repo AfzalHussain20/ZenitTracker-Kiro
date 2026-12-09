@@ -11,7 +11,8 @@ service cloud.firestore {
     function isInternal() {
         return request.auth != null
             && request.auth.token.email is string
-            && request.auth.token.email.matches('.*@sunnetwork[.]in$');
+            && (request.auth.token.email.matches('.*@sunnetwork[.]in$')
+                || request.auth.token.email.matches('.*@sundigital[.]co[.]in$'));
     }
 
     function changedKeys() {

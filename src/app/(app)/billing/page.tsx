@@ -53,7 +53,7 @@ export default function BillingPage() {
         <div className="rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-5 py-4 flex items-center gap-3">
           <Building2 className="w-5 h-5 text-indigo-400 flex-shrink-0" />
           <p className="text-sm text-indigo-300">
-            You&apos;re on the <strong>Internal Enterprise</strong> plan — all premium features are unlocked free for @sunnetwork.in accounts.
+            You&apos;re on the <strong>Internal Enterprise</strong> plan — all premium features are unlocked free for Sun Network staff accounts (@sunnetwork.in / @sundigital.co.in).
           </p>
         </div>
       )}

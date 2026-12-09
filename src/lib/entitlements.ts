@@ -2,13 +2,13 @@
  * Entitlements — the single source of truth for what a user can access.
  *
  * Rules:
- *  • Anyone with an @sunnetwork.in email is treated as INTERNAL → full
- *    enterprise access, free, forever (your own team).
+ *  • Sun Network staff emails (@sunnetwork.in and @sundigital.co.in) are
+ *    treated as INTERNAL → full enterprise access, free, forever.
  *  • Everyone else gets the plan stored on their profile/org (default: free).
  */
 import type { PlanTier } from '@/types/organization';
 
-export const INTERNAL_DOMAINS = ['@sunnetwork.in'];
+export const INTERNAL_DOMAINS = ['@sunnetwork.in', '@sundigital.co.in'];
 
 export function isInternalEmail(email?: string | null): boolean {
     if (!email) return false;
@@ -24,7 +24,7 @@ export function resolvePlan(email?: string | null, storedPlan?: PlanTier | null)
 export interface Entitlements {
     plan: PlanTier;
     isPremium: boolean;   // pro or enterprise
-    isInternal: boolean;  // @sunnetwork.in
+    isInternal: boolean;  // Sun Network staff domain
     features: {
         jiraSync: boolean;
         automation: boolean;

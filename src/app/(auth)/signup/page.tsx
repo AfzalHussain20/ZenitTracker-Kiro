@@ -64,8 +64,9 @@ export default function SignupPage() {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
       await updateProfile(userCredential.user, { displayName: data.name });
 
-      // Internal @sunnetwork.in users get enterprise free; everyone else starts on free
-      const isInternal = data.email.toLowerCase().endsWith('@sunnetwork.in');
+      // Internal Sun Network staff get enterprise free; everyone else starts on free
+      const normalizedEmail = data.email.toLowerCase();
+      const isInternal = normalizedEmail.endsWith('@sunnetwork.in') || normalizedEmail.endsWith('@sundigital.co.in');
 
       await setDoc(doc(db, 'users', userCredential.user.uid), {
         uid: userCredential.user.uid,
